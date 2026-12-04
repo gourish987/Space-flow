@@ -1,0 +1,13 @@
+kpi,FCFS baseline,"SpaceFlow, baseline policy","SpaceFlow, candidate policy"
+acceptance_rate_pct,74.85,80.0,76.79
+utilisation_pct,42.0,43.31,32.31
+no_show_rate_pct,20.05,20.5,29.89
+no_show_releases,0.0,1633.0,2285.0
+served_via_waitlist,0.0,579.0,346.0
+reallocation_success_pct,0.0,70.1,55.01
+median_wait_min,0.0,256.6,228.2
+p90_wait_min,0.0,847.5,830.5
+unserved_waitlist_entries,0.0,722.0,296.0
+jain_index_allocation_share,0.9725,0.9817,0.9816
+gini_granted_hours,0.3226,0.31,0.2724
+conflicting_bookings,0.0,0.0,0.0

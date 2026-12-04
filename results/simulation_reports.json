@@ -1,0 +1,242 @@
+[
+  {
+    "label": "FCFS baseline",
+    "policy": {
+      "tenant_id": "demo-library",
+      "version": 1,
+      "max_duration_minutes": 180,
+      "checkin_grace_minutes": 15,
+      "max_active_bookings": 3,
+      "offer_expiry_minutes": 10,
+      "advance_window_days": 14,
+      "opening_hours": {
+        "open": "08:00",
+        "close": "22:00"
+      },
+      "timezone": "Asia/Kolkata",
+      "weights": {
+        "waiting": 0.5,
+        "fairness": 0.3,
+        "compatibility": 0.2
+      },
+      "ageing_enabled": true,
+      "ageing_horizon_minutes": 120,
+      "fairness_window_days": 14,
+      "max_consecutive_grants": 3,
+      "staff_override_enabled": true
+    },
+    "options": {
+      "release_no_shows": false,
+      "use_waitlist": false,
+      "join_waitlist_probability": 0.8,
+      "offer_accept_probability": 0.75,
+      "mean_offer_response_minutes": 4.0,
+      "min_useful_minutes": 30,
+      "seed": 11
+    },
+    "period": [
+      "2026-08-03T02:30:00+00:00",
+      "2026-09-13T16:30:00+00:00"
+    ],
+    "kpis": {
+      "valid_requests": 9955,
+      "confirmed_direct": 7451,
+      "served_via_waitlist": 0,
+      "acceptance_rate_pct": 74.85,
+      "utilisation_pct": 42.0,
+      "attended_hours": 8644.6,
+      "booked_but_unused_hours": 2389.0,
+      "no_shows": 1320,
+      "late_arrivals": 174,
+      "no_show_releases": 0,
+      "no_show_rate_pct": 20.05,
+      "cancellations": 1052,
+      "waitlist_joins": 0,
+      "offers": 0,
+      "offers_accepted": 0,
+      "offers_declined": 0,
+      "offers_expired": 0,
+      "reallocation_success_pct": 0.0,
+      "median_wait_min": 0.0,
+      "p90_wait_min": 0.0,
+      "unserved_waitlist_entries": 0,
+      "jain_index_allocation_share": 0.9725,
+      "gini_granted_hours": 0.3226,
+      "shortened_requests": 728,
+      "conflicting_bookings": 0
+    },
+    "rejections": {
+      "WAITLISTED": 1850,
+      "BOOKING_LIMIT": 654
+    },
+    "assumptions": [
+      "Requests longer than the policy maximum are shortened to the maximum.",
+      "Requests made before the advance window opens are re-made when it opens.",
+      "Members arriving after the grace period lose the booking.",
+      "Waitlist offers are answered with seeded random delays and acceptance, identical across policies.",
+      "Members are assumed to behave as they did historically; real behaviour may change after a policy change."
+    ],
+    "complete": true,
+    "warnings": []
+  },
+  {
+    "label": "SpaceFlow, baseline policy",
+    "policy": {
+      "tenant_id": "demo-library",
+      "version": 1,
+      "max_duration_minutes": 180,
+      "checkin_grace_minutes": 15,
+      "max_active_bookings": 3,
+      "offer_expiry_minutes": 10,
+      "advance_window_days": 14,
+      "opening_hours": {
+        "open": "08:00",
+        "close": "22:00"
+      },
+      "timezone": "Asia/Kolkata",
+      "weights": {
+        "waiting": 0.5,
+        "fairness": 0.3,
+        "compatibility": 0.2
+      },
+      "ageing_enabled": true,
+      "ageing_horizon_minutes": 120,
+      "fairness_window_days": 14,
+      "max_consecutive_grants": 3,
+      "staff_override_enabled": true
+    },
+    "options": {
+      "release_no_shows": true,
+      "use_waitlist": true,
+      "join_waitlist_probability": 0.8,
+      "offer_accept_probability": 0.75,
+      "mean_offer_response_minutes": 4.0,
+      "min_useful_minutes": 30,
+      "seed": 11
+    },
+    "period": [
+      "2026-08-03T02:30:00+00:00",
+      "2026-09-13T16:30:00+00:00"
+    ],
+    "kpis": {
+      "valid_requests": 9955,
+      "confirmed_direct": 7385,
+      "served_via_waitlist": 579,
+      "acceptance_rate_pct": 80.0,
+      "utilisation_pct": 43.31,
+      "attended_hours": 8913.8,
+      "booked_but_unused_hours": 0,
+      "no_shows": 1443,
+      "late_arrivals": 190,
+      "no_show_releases": 1633,
+      "no_show_rate_pct": 20.5,
+      "cancellations": 1042,
+      "waitlist_joins": 1548,
+      "offers": 826,
+      "offers_accepted": 579,
+      "offers_declined": 189,
+      "offers_expired": 58,
+      "reallocation_success_pct": 70.1,
+      "median_wait_min": 256.6,
+      "p90_wait_min": 847.5,
+      "unserved_waitlist_entries": 722,
+      "jain_index_allocation_share": 0.9817,
+      "gini_granted_hours": 0.31,
+      "shortened_requests": 728,
+      "conflicting_bookings": 0
+    },
+    "rejections": {
+      "WAITLISTED": 1930,
+      "BOOKING_LIMIT": 640
+    },
+    "assumptions": [
+      "Requests longer than the policy maximum are shortened to the maximum.",
+      "Requests made before the advance window opens are re-made when it opens.",
+      "Members arriving after the grace period lose the booking.",
+      "Waitlist offers are answered with seeded random delays and acceptance, identical across policies.",
+      "Members are assumed to behave as they did historically; real behaviour may change after a policy change."
+    ],
+    "complete": true,
+    "warnings": []
+  },
+  {
+    "label": "SpaceFlow, candidate policy",
+    "policy": {
+      "tenant_id": "demo-library",
+      "version": 2,
+      "max_duration_minutes": 120,
+      "checkin_grace_minutes": 10,
+      "max_active_bookings": 2,
+      "offer_expiry_minutes": 5,
+      "advance_window_days": 7,
+      "opening_hours": {
+        "open": "08:00",
+        "close": "22:00"
+      },
+      "timezone": "Asia/Kolkata",
+      "weights": {
+        "waiting": 0.5,
+        "fairness": 0.3,
+        "compatibility": 0.2
+      },
+      "ageing_enabled": true,
+      "ageing_horizon_minutes": 120,
+      "fairness_window_days": 14,
+      "max_consecutive_grants": 3,
+      "staff_override_enabled": true
+    },
+    "options": {
+      "release_no_shows": true,
+      "use_waitlist": true,
+      "join_waitlist_probability": 0.8,
+      "offer_accept_probability": 0.75,
+      "mean_offer_response_minutes": 4.0,
+      "min_useful_minutes": 30,
+      "seed": 11
+    },
+    "period": [
+      "2026-08-03T02:30:00+00:00",
+      "2026-09-13T16:30:00+00:00"
+    ],
+    "kpis": {
+      "valid_requests": 9955,
+      "confirmed_direct": 7298,
+      "served_via_waitlist": 346,
+      "acceptance_rate_pct": 76.79,
+      "utilisation_pct": 32.31,
+      "attended_hours": 6649.4,
+      "booked_but_unused_hours": 0,
+      "no_shows": 1342,
+      "late_arrivals": 943,
+      "no_show_releases": 2285,
+      "no_show_rate_pct": 29.89,
+      "cancellations": 1020,
+      "waitlist_joins": 925,
+      "offers": 629,
+      "offers_accepted": 346,
+      "offers_declined": 113,
+      "offers_expired": 170,
+      "reallocation_success_pct": 55.01,
+      "median_wait_min": 228.2,
+      "p90_wait_min": 830.5,
+      "unserved_waitlist_entries": 296,
+      "jain_index_allocation_share": 0.9816,
+      "gini_granted_hours": 0.2724,
+      "shortened_requests": 2424,
+      "conflicting_bookings": 0
+    },
+    "rejections": {
+      "BOOKING_LIMIT": 1518,
+      "WAITLISTED": 1139
+    },
+    "assumptions": [
+      "Requests longer than the policy maximum are shortened to the maximum.",
+      "Requests made before the advance window opens are re-made when it opens.",
+      "Members arriving after the grace period lose the booking.",
+      "Waitlist offers are answered with seeded random delays and acceptance, identical across policies.",
+      "Members are assumed to behave as they did historically; real behaviour may change after a policy change."
+    ],
+    "complete": true,
+    "warnings": []
+  }
+]

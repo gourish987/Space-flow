@@ -1,0 +1,27 @@
+[project]
+name = "spaceflow"
+version = "0.1.0"
+description = "Demand forecasting, fair allocation and policy simulation for shared spaces"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Bhargav" }, { name = "Gourish Sharma" }, { name = "Anmol Vats" }, { name = "Anhad" },
+]
+dependencies = [
+  "fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic>=2.7", "PyJWT>=2.8",
+  "numpy>=1.26", "pandas>=2.2", "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["spaceflow"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

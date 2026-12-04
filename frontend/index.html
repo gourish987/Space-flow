@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceFlow</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Space<span>Flow</span></div>
+  <nav id="nav" hidden>
+    <button data-view="book" class="tab active">Book</button>
+    <button data-view="mine" class="tab">My bookings</button>
+    <button data-view="admin" class="tab staff-only">Dashboard</button>
+    <button data-view="simulate" class="tab admin-only">Policy simulation</button>
+  </nav>
+  <div id="session" hidden>
+    <select id="tenant" aria-label="Organisation"></select>
+    <span id="who"></span>
+    <button id="logout" class="link">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- login -->
+  <section id="view-login" class="card narrow">
+    <h1>Sign in</h1>
+    <form id="login-form">
+      <label>Email <input name="email" type="email" required value="member@demo.local"></label>
+      <label>Password <input name="password" type="password" required value="spaceflow-demo"></label>
+      <button type="submit">Sign in</button>
+      <p class="hint">Demo accounts (local only): member@, staff@ or admin@demo.local, password <code>spaceflow-demo</code>.</p>
+      <p class="error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- member: search and reserve -->
+  <section id="view-book" class="view" hidden>
+    <div class="card">
+      <h2>Find a space</h2>
+      <form id="search-form" class="grid">
+        <label>Date <input name="date" type="date" required></label>
+        <label>Start <input name="start" type="time" step="1800" required value="10:00"></label>
+        <label>Duration
+          <select name="duration"><option value="60">1 hour</option><option value="90">1.5 hours</option>
+          <option value="120" selected>2 hours</option><option value="180">3 hours</option></select></label>
+        <label>Group size <input name="group_size" type="number" min="1" max="20" value="1"></label>
+        <label>Type
+          <select name="resource_type"><option value="">Any</option><option value="seat">Individual seat</option>
+          <option value="group_table">Group table</option><option value="meeting_room">Meeting room</option>
+          <option value="accessible_space">Accessible space</option><option value="equipment_area">Equipment area</option>
+          <option value="quiet_zone">Quiet zone</option></select></label>
+        <label>Needs <input name="features" placeholder="e.g. power, projector"></label>
+        <label class="check"><input name="needs_accessible" type="checkbox"> Accessible space required</label>
+        <button type="submit">Check availability</button>
+      </form>
+    </div>
+    <div id="search-result" class="card" hidden></div>
+  </section>
+
+  <!-- member: my bookings -->
+  <section id="view-mine" class="view" hidden>
+    <div class="card"><h2>My reservations</h2><div id="my-reservations"></div></div>
+    <div class="card"><h2>My waitlist</h2><div id="my-waitlist"></div></div>
+    <div id="qr-box" class="card" hidden></div>
+  </section>
+
+  <!-- staff/admin dashboard -->
+  <section id="view-admin" class="view" hidden>
+    <div class="card">
+      <div class="row"><h2>Last 28 days</h2><button id="run-maintenance" class="secondary">Run release job now</button></div>
+      <div id="kpis" class="kpis"></div>
+    </div>
+    <div class="card">
+      <h2>Demand forecast, next 7 days</h2>
+      <p class="hint" id="forecast-meta"></p>
+      <div class="row"><label>Resource group <select id="forecast-type"></select></label></div>
+      <canvas id="forecast-chart" height="260"></canvas>
+      <p class="hint">Bars: predicted requests per hour. Whiskers: 10th to 90th percentile band. Predictions are advisory.</p>
+      <div id="forecast-eval"></div>
+    </div>
+    <div class="card"><h2>Decision log</h2><div id="decisions"></div></div>
+  </section>
+
+  <!-- admin: policy simulation -->
+  <section id="view-simulate" class="view" hidden>
+    <div class="card">
+      <h2>Compare a candidate policy</h2>
+      <p class="hint">Replays recorded history in an isolated copy. Live bookings and the active policy are not changed.</p>
+      <form id="sim-form" class="grid">
+        <label>Max duration (min) <input name="max_duration_minutes" type="number" min="30"></label>
+        <label>Check-in grace (min) <input name="checkin_grace_minutes" type="number" min="0"></label>
+        <label>Active booking limit <input name="max_active_bookings" type="number" min="1"></label>
+        <label>Offer expiry (min) <input name="offer_expiry_minutes" type="number" min="1"></label>
+        <label>Advance window (days) <input name="advance_window_days" type="number" min="1"></label>
+        <button type="submit">Run simulation</button>
+      </form>
+    </div>
+    <div id="sim-result" class="card" hidden></div>
+  </section>
+</main>
+
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

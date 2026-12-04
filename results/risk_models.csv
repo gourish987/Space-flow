@@ -1,0 +1,5 @@
+task,model_name,threshold,precision,recall,f1,pr_auc,brier,base_rate
+no_show,logistic,0.22,0.3319,0.438,0.3776,0.3443,0.1517,0.2012
+no_show,gradient_boosting,0.23,0.3227,0.3804,0.3492,0.3245,0.1538,0.2012
+early_cancel,logistic,0.12,0.1905,0.5505,0.283,0.1966,0.0944,0.1095
+early_cancel,gradient_boosting,0.15,0.1967,0.4404,0.272,0.1943,0.0954,0.1095
